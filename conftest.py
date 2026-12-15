@@ -53,3 +53,16 @@ def dashboard(page) -> DashboardPage:
     dash = DashboardPage(page)
     dash.open()
     return dash
+
+
+@pytest.fixture
+def fresh_session_dashboard(page) -> DashboardPage:
+    """Log in through the UI with a brand-new session.
+
+    Use this for tests that destroy the session (e.g. logout). The server invalidates the
+    session on logout, so such tests must never share the cached `admin_storage_state`.
+    """
+    LoginPage(page).open().login(settings.USERNAME, settings.PASSWORD)
+    dash = DashboardPage(page)
+    dash.expect_loaded()
+    return dash

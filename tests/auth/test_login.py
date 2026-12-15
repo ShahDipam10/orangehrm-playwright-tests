@@ -74,15 +74,15 @@ def test_forgot_password_navigates_to_reset_page(login_page):
 
 
 @pytest.mark.smoke
-@pytest.mark.authenticated
-def test_logout_returns_to_login(dashboard):
+def test_logout_returns_to_login(fresh_session_dashboard):
+    dashboard = fresh_session_dashboard
     dashboard.logout()
     expect(dashboard.page.get_by_role("button", name="Login")).to_be_visible()
 
 
 @pytest.mark.regression
-@pytest.mark.authenticated
-def test_session_ends_after_logout(dashboard):
+def test_session_ends_after_logout(fresh_session_dashboard):
+    dashboard = fresh_session_dashboard
     dashboard.logout()
     dashboard.page.goto("/web/index.php/dashboard/index")
     expect(dashboard.page).to_have_url(url_contains("/auth/login"))
